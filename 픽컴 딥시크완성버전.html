@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PickCOM — 맞춤형 게이밍 PC 전문</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #1a73e8;
+    --primary-dark: #0d47a1;
+    --secondary: #ff6d00;
+    --light: #f8fafc;
+    --dark: #1e293b;
+    --gray: #64748b;
+    --neon-blue: #00f2ff;
+  }
+  
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background-color: #f8fafc;
+    color: #1e293b;
+    line-height: 1.6;
+    position: relative;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  
+  /* 헤더 스타일 - 게이밍 느낌으로 업그레이드 */
+  header {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    color: white;
+    padding: 80px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+  }
+  
+  header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(circle at 20% 30%, rgba(0, 242, 255, 0.1) 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(0, 242, 255, 0.1) 0%, transparent 40%),
+      linear-gradient(rgba(13, 71, 161, 0.9), rgba(13, 71, 161, 0.9));
+    opacity: 0.95;
+  }
+  
+  /* 게이밍 로고 스타일 */
+  .gaming-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, #ffffff, var(--neon-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 15px rgba(0, 242, 255, 0.7);
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    position: relative;
+    display: inline-block;
+    z-index: 2;
+  }
+  
+  .gaming-logo::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #ffffff, var(--neon-blue));
+    border-radius: 3px;
+    box-shadow: 0 0 10px rgba(0, 242, 255, 0.7);
+    z-index: 1;
+  }
+  
+  header p {
+    font-size: 1.3rem;
+    max-width: 700px;
+    margin: 0 auto 25px;
+    position: relative;
+    font-weight: 300;
+    z-index: 2;
+  }
+  
+  .cta-button {
+    display: inline-block;
+    background-color: var(--secondary);
+    color: white;
+    padding: 14px 35px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 4px 15px rgba(255, 109, 0, 0.3);
+  }
+  
+  .cta-button:hover {
+    background-color: #e65100;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(255, 109, 0, 0.4);
+  }
+  
+  /* 섹션 공통 스타일 */
+  section {
+    padding: 70px 0;
+  }
+  
+  .section-title {
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+  }
+  
+  .section-title h2 {
+    font-size: 2.2rem;
+    color: var(--primary);
+    display: inline-block;
+    margin-bottom: 15px;
+  }
+  
+  .section-title::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: var(--secondary);
+    margin: 10px auto;
+    border-radius: 2px;
+  }
+  
+  /* 서비스 스타일 */
+  .services {
+    padding: 80px 0;
+    background: linear-gradient(to bottom, #ffffff, #f1f5f9);
+  }
+  
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .service-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+  }
+  
+  .service-icon {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: white;
+  }
+  
+  .service-content {
+    padding: 25px;
+  }
+  
+  .service-content h3 {
+    color: var(--dark);
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+  }
+  
+  .service-content ul {
+    list-style: none;
+  }
+  
+  .service-content li {
+    margin-bottom: 10px;
+    padding-left: 25px;
+    position: relative;
+  }
+  
+  .service-content li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--secondary);
+    font-weight: bold;
+  }
+  
+  .delivery-note {
+    background-color: #fff7ed;
+    border-left: 4px solid var(--secondary);
+    padding: 15px;
+    border-radius: 0 8px 8px 0;
+    margin-top: 20px;
+    font-size: 0.95rem;
+  }
+  
+  /* 연락처 스타일 */
+  .contact {
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    color: white;
+    padding: 80px 0;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+  
+  .contact .section-title h2 {
+    color: white;
+  }
+  
+  .contact .section-title::after {
+    background: var(--secondary);
+  }
+  
+  .contact-methods {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  
+  .contact-method {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 15px;
+    padding: 30px;
+    min-width: 250px;
+    transition: all 0.3s ease;
+  }
+  
+  .contact-method:hover {
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateY(-5px);
+  }
+  
+  .contact-method i {
+    font-size: 2.5rem;
+    color: var(--secondary);
+    margin-bottom: 20px;
+  }
+  
+  .contact-method h3 {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+  }
+  
+  .contact-method a {
+    display: inline-block;
+    color: #93c5fd;
+    text-decoration: none;
+    font-size: 1.1rem;
+    margin-top: 10px;
+    transition: color 0.3s ease;
+  }
+  
+  .contact-method a:hover {
+    color: white;
+    text-decoration: underline;
+  }
+  
+  .kakao-btn {
+    display: inline-block;
+    background-color: #FEE500;
+    color: #3A1D1D;
+    padding: 15px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    margin-top: 30px;
+    transition: all 0.3s ease;
+    font-size: 1.1rem;
+  }
+  
+  .kakao-btn:hover {
+    background-color: #ffec3d;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(254, 229, 0, 0.35);
+  }
+  
+  /* 회사 정보 스타일 (푸터에 위치) */
+  footer {
+    background-color: white;
+    padding: 50px 0 20px;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .company-info {
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    padding: 40px;
+    margin: 0 auto 30px;
+    max-width: 800px;
+  }
+  
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  
+  .info-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 15px;
+  }
+  
+  .info-item i {
+    color: var(--primary);
+    font-size: 1.2rem;
+    min-width: 30px;
+    margin-top: 3px;
+  }
+  
+  .info-item div {
+    flex: 1;
+  }
+  
+  .info-item strong {
+    display: block;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 3px;
+  }
+  
+  .info-item span {
+    color: var(--gray);
+  }
+  
+  .copyright {
+    text-align: center;
+    padding-top: 20px;
+    margin-top: 30px;
+    border-top: 1px solid #e2e8f0;
+    color: #64748b;
+    font-size: 0.9rem;
+  }
+  
+  /* 반응형 스타일 */
+  @media (max-width: 768px) {
+    header {
+      padding: 50px 20px;
+      clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+    }
+    
+    .gaming-logo {
+      font-size: 2.8rem;
+    }
+    
+    header p {
+      font-size: 1.1rem;
+    }
+    
+    .section-title h2 {
+      font-size: 1.8rem;
+    }
+    
+    .service-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .contact-methods {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+  
+  /* 애니메이션 효과 */
+  @keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+  }
+  
+  .floating {
+    animation: float 3s ease-in-out infinite;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <!-- 게이밍 로고 -->
+    <div class="gaming-logo floating">PICKCOM</div>
+    <p>당신에게 꼭 맞는 맞춤형 조립 PC 전문 서비스</p>
+    <a href="#contact" class="cta-button">무료 상담 신청하기</a>
+  </div>
+</header>
+
+<section class="services">
+  <div class="container">
+    <div class="section-title">
+      <h2>프리미엄 서비스</h2>
+      <p>고객님의 필요에 딱 맞는 최적의 PC 솔루션을 제공합니다</p>
+    </div>
+    
+    <div class="service-grid">
+      <div class="service-card">
+        <div class="service-icon">
+          <i class="fas fa-laptop-medical"></i>
+        </div>
+        <div class="service-content">
+          <h3>맞춤형 PC 솔루션</h3>
+          <ul>
+            <li>1:1 맞춤 상담으로 최적의 PC 견적 제공</li>
+            <li>게임, 영상 편집, 사무용 등 용도별 최적화</li>
+            <li>예산에 맞춘 효율적인 부품 구성</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="service-card">
+        <div class="service-icon">
+          <i class="fas fa-tools"></i>
+        </div>
+        <div class="service-content">
+          <h3>프리미엄 조립 서비스</h3>
+          <ul>
+            <li>꼼꼼한 조립과 깔끔한 케이블 정리</li>
+            <li>발열 및 소음 최적화 작업</li>
+            <li>완성 후 성능 테스트 및 안정성 검증</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="service-card">
+        <div class="service-icon">
+          <i class="fas fa-headset"></i>
+        </div>
+        <div class="service-content">
+          <h3>구매 후 지원</h3>
+          <ul>
+            <li>Windows 설치 및 기본 세팅 완료</li>
+            <li>선 연결만으로 바로 사용 가능</li>
+            <li>신속한 A/S 지원으로 안심 구매</li>
+          </ul>
+          
+          <div class="delivery-note">
+            <i class="fas fa-truck"></i> 배송은 주문 후 3~5일 소요됩니다.
+            (공휴일 및 주말 주문 시 지연될 수 있음)
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-title">
+      <h2>상담 / 주문 문의</h2>
+      <p>원하시는 방법으로 편리하게 문의해주세요</p>
+    </div>
+    
+    <div class="contact-methods">
+      <div class="contact-method">
+        <i class="fab fa-kickstarter-k"></i>
+        <h3>카카오톡 문의</h3>
+        <p>실시간으로 빠른 상담</p>
+        <a href="https://open.kakao.com/o/svNuoqKh" target="_blank">오픈채팅 바로가기</a>
+      </div>
+      
+      <div class="contact-method">
+        <i class="fas fa-phone-alt"></i>
+        <h3>전화 문의</h3>
+        <p>직접 상담이 필요하신 분</p>
+        <a href="tel:01075966180">010-7596-6180</a>
+      </div>
+      
+      <div class="contact-method">
+        <i class="fas fa-envelope"></i>
+        <h3>이메일 문의</h3>
+        <p>상세 문의 사항 접수</p>
+        <a href="mailto:pickcom25@gmail.com">pickcom25@gmail.com</a>
+      </div>
+    </div>
+    
+    <a href="https://open.kakao.com/o/svNuoqKh" target="_blank" class="kakao-btn">
+      <i class="fas fa-comment-dots"></i> 카카오톡으로 상담하기
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="company-info">
+      <div class="section-title">
+        <h2>회사 정보</h2>
+      </div>
+      
+      <div class="info-grid">
+        <div>
+          <div class="info-item">
+            <i class="fas fa-building"></i>
+            <div>
+              <strong>상호명</strong>
+              <span>픽컴(PickCOM)</span>
+            </div>
+          </div>
+          
+          <div class="info-item">
+            <i class="fas fa-id-card"></i>
+            <div>
+              <strong>대표자</strong>
+              <span>조수범</span>
+            </div>
+          </div>
+          
+          <div class="info-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <div>
+              <strong>주소</strong>
+              <span>부산광역시 북구 덕천로 234번길 47</span>
+            </div>
+          </div>
+        </div>
+        
+        <div>
+          <div class="info-item">
+            <i class="fas fa-file-alt"></i>
+            <div>
+              <strong>사업자등록번호</strong>
+              <span>836-49-01090</span>
+            </div>
+          </div>
+          
+          <div class="info-item">
+            <i class="fas fa-phone-alt"></i>
+            <div>
+              <strong>전화번호</strong>
+              <span><a href="tel:01075966180">010-7596-6180</a></span>
+            </div>
+          </div>
+          
+          <div class="info-item">
+            <i class="fas fa-envelope"></i>
+            <div>
+              <strong>이메일</strong>
+              <span><a href="mailto:pickcom25@gmail.com">pickcom25@gmail.com</a></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="copyright">
+      <p>© 2023 PickCOM. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
